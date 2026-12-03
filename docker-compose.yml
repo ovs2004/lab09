@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: ./app
+    container_name: lab09-app
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+networks:
+  default:
+    name: lab09-net

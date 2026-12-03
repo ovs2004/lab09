@@ -1,0 +1,32 @@
+rules:
+  - id: lab09-sql-injection
+    languages: [python]
+    severity: ERROR
+    message: "SQL query built with f-string; possible SQL injection (CWE-89)"
+    pattern-regex: '(?m)^\s*query\s*=\s*f"SELECT\b'
+    metadata:
+      cwe: CWE-89
+
+  - id: lab09-hardcoded-password
+    languages: [python]
+    severity: ERROR
+    message: "Hardcoded user password in SQL seed data (CWE-798)"
+    pattern-regex: '(?i)INSERT INTO users.*password.*VALUES.*(?:admin123|user123)'
+    metadata:
+      cwe: CWE-798
+
+  - id: lab09-unsafe-eval
+    languages: [python]
+    severity: ERROR
+    message: "Unsafe eval() can execute arbitrary Python expressions (CWE-95)"
+    pattern: eval(...)
+    metadata:
+      cwe: CWE-95
+
+  - id: lab09-flask-debug
+    languages: [python]
+    severity: WARNING
+    message: "Flask debug mode enabled (CWE-489)"
+    pattern: app.run(..., debug=True)
+    metadata:
+      cwe: CWE-489

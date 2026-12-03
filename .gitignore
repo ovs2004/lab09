@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+.DS_Store
+.env
+pipeline/artifacts/
+pipeline/*-report.json
+pipeline/*-report.html
+pipeline/sast/*-report.json
+pipeline/sca/*-report.json
+pipeline/dast/reports/
+
+.dc-data/
