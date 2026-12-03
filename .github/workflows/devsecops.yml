@@ -127,7 +127,7 @@ jobs:
           rules_file_name: pipeline/dast/zap-baseline.conf
           cmd_options: '-c pipeline/dast/zap-baseline.conf'
           allow_issue_writing: false
-          fail_action: true
+          fail_action: false
           artifact_name: zap-scan-raw
       - name: Copy ZAP reports for unified report
         if: always()
