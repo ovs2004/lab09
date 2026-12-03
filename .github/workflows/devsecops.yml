@@ -125,6 +125,7 @@ jobs:
         with:
           target: 'http://127.0.0.1:8080/'
           rules_file_name: pipeline/dast/zap-baseline.conf
+          cmd_options: '-c pipeline/dast/zap-baseline.conf'
           allow_issue_writing: false
           fail_action: true
           artifact_name: zap-scan-raw
